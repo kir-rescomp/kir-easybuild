@@ -27,10 +27,16 @@ files_to_copy = [
     (['liblmdb.a', 'liblmdb.%s' % SHLIB_EXT], 'lib'),
 ]
 
+postinstallcmds = [
+    "cd %(installdir)s/lib && mv liblmdb.so liblmdb.so.1 && ln -s liblmdb.so.1 liblmdb.so",
+    
+]
+
 sanity_check_paths = {
-    'files': ['bin/mdb_copy', 'bin/mdb_dump', 'bin/mdb_load', 'bin/mdb_stat', 'include/lmdb.h',
-              'include/midl.h', 'lib/liblmdb.a', 'lib/liblmdb.%s' % SHLIB_EXT],
-    'dirs': [],
+        'files': ['bin/mdb_copy', 'bin/mdb_dump', 'bin/mdb_load', 'bin/mdb_stat', 'include/lmdb.h',
+                  'include/midl.h', 'lib/liblmdb.a', 'lib/liblmdb.%s' % SHLIB_EXT, 'lib/liblmdb.so.1'],
+        'dirs': [],
+                          
 }
 
 sanity_check_commands = ["%s -V" % x for x in local_binaries]
