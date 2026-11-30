@@ -1,0 +1,25 @@
+name = 'Infernal'
+version = '1.1.5'
+easyblock = 'ConfigureMake'
+
+homepage = 'http://eddylab.org/infernal/'
+description = """Infernal ('INFERence of RNA ALignment') is for searching DNA sequence databases
+for RNA structure and sequence similarities."""
+toolchain = {'name': 'GCC', 'version': '14.3.0'}
+toolchainopts = {'optarch': True, 'pic': True}
+
+sources = [SOURCELOWER_TAR_GZ]
+source_urls = [homepage]
+
+builddependencies = [('CMake','3.31.8'),]
+
+# Include the Bio-Easel miniapps (and headers as a side-effect) for Paprica
+preinstallopts = 'make -C easel install && '
+
+sanity_check_paths = {
+    'files': ['bin/cm%s' % x for x in ['align', 'build', 'calibrate', 'convert', 'emit',
+        'fetch', 'press', 'scan', 'search', 'stat']],
+    'dirs': []
+}
+
+moduleclass = 'bio'
