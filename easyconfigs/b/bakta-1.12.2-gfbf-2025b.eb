@@ -99,10 +99,6 @@ exts_list = [
 
 local_bins = ['bakta', 'bakta_db', 'bakta_io', 'bakta_plot', 'bakta_proteins']
 
-modextravars = {
-                 'BAKTA_DB':':/gpfs3/well/kir/projects/mirror/bakta/db-nov26-2026',            
-               }
-
 
 sanity_check_paths = {
     'files': ['bin/%s' % bin for bin in local_bins],
@@ -114,6 +110,15 @@ sanity_check_commands = ['%s --help' % bin for bin in local_bins] + [
 ]
 
 # non-interactive plotting backend, as the bundled matplotlib has no Tk support
-modextravars = {'MPLBACKEND': 'Agg'}
+# alsto set the path to DB to make it easier 
+modextravars = {
+                    'MPLBACKEND': 'Agg',
+                    'BAKTA_DB':'/gpfs3/well/kir/projects/mirror/bakta/db-nov26-2026',     
+               }
 
-moduleclass = 'tools'
+modloadmsg = """
+The Bakta database location is set in the BAKTA_DB environment variable.
+Run `echo $BAKTA_DB` to check the path to the database.
+"""
+
+moduleclass = 'bio'
