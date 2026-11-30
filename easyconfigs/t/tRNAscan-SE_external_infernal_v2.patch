@@ -1,0 +1,9 @@
+--- tRNAscan-SE.conf.src	2021-02-17 15:26:42.014207000 +1300
++++ tRNAscan-SE.conf.src	2020-10-21 18:47:02.000000000 +1300
+@@ -7 +7 @@
+-infernal_dir: {bin_dir}
++infernal_dir:
+--- tRNAscan-SE.src	2020-10-21 18:47:02.000000000 +1300
++++ tRNAscan-SE.src	2021-02-17 15:18:26.927038000 +1300
+@@ -96 +95,0 @@
+-$cm->set_infernal_bin($global_constants->get("infernal_dir"));
