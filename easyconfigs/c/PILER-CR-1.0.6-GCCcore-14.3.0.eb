@@ -1,0 +1,33 @@
+easyblock = 'MakeCp'
+
+name = 'PILER-CR'
+version = '1.06'
+
+homepage = 'https://www.drive5.com/pilercr/'
+description = """PILER-CR is a public domain software for finding CRISPR repeats in genome sequences.
+ It is fast, accurate, and produces a detailed report of the repeats found."""
+
+toolchain = {'name': 'GCCcore', 'version': '14.3.0'}
+
+source_urls = ['http://www.drive5.com/pilercr/']
+sources = ['pilercr%(version)s.tar.gz']
+checksums = ['50175f7aa171674cda5ba255631f340f9cc7f80e8cc25135a4cb857147d91068']
+
+builddependencies = [
+    ('binutils', '2.44'),
+]
+
+# override the Makefile defaults: use the EasyBuild compiler and flags, C++14 for the legacy
+# code base, and link dynamically (the upstream Makefile links with -static)
+buildopts = 'GPP="$CXX" CFLAGS="$CXXFLAGS -std=c++14" LDLIBS="$LDFLAGS -lm"'
+
+files_to_copy = [(['pilercr'], 'bin')]
+
+sanity_check_paths = {
+    'files': ['bin/pilercr'],
+    'dirs': [],
+}
+
+sanity_check_commands = ['pilercr -options']
+
+moduleclass = 'bio'
