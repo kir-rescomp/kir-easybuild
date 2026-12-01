@@ -27,7 +27,7 @@ dependencies = [
     ('DIAMOND','2.2.9'),
     ('tRNAscan-SE','2.0.13'),
     ('PILER-CR','1.06'),
-    ('AMRFinderPlus','4.2.7'),
+    ('AMRFinderPlus','4.2.7','',('gompi','2025b')),
 ]
 
 exts_list = [
