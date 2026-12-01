@@ -24,6 +24,9 @@ dependencies = [
     ('python-isal', '1.9.1'),
     ('zlib-ng', '2.2.5'),         # C library; the Python zlib-ng extension below links against it
     ('archspec', '0.2.7'),
+    ('DIAMOND','2.2.9'),
+    ('tRNAscan-SE','2.0.13'),
+    ('PILER-CR','1.06'),
 ]
 
 exts_list = [
