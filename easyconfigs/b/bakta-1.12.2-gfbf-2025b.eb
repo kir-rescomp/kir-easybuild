@@ -28,6 +28,7 @@ dependencies = [
     ('tRNAscan-SE','2.0.13'),
     ('PILER-CR','1.06'),
     ('AMRFinderPlus','4.2.7','',('gompi','2025b')),
+    ('ARAGORN','1.2.41'),
 ]
 
 exts_list = [
